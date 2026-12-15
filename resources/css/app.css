@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-blue-50: #eef5f0;
+    --color-blue-100: #dcebe1;
+    --color-blue-300: #91b6a0;
+    --color-blue-500: #397858;
+    --color-blue-600: #286044;
+    --color-blue-700: #1d4935;
+    --color-blue-800: #163a2b;
+    --color-green-50: #eef5f0;
+    --color-green-100: #dcebe1;
+    --color-green-600: #286044;
+    --color-green-700: #1d4935;
+    --color-gray-50: #fbfaf7;
+    --color-gray-100: #f2f0e9;
+    --color-gray-200: #e6e4dc;
+    --color-gray-300: #d5d4ca;
+    --color-gray-400: #8a918a;
+    --color-gray-500: #69736b;
+    --color-gray-600: #59645c;
+    --color-gray-700: #3d4940;
+    --color-gray-800: #2b372f;
+    --color-gray-900: #1e2b23;
+}
+
+:root {
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --page: #f7f6f1;
+    --surface: #fffefa;
+    --ink: #1e2b23;
+    --muted: #667168;
+    --line: #e4e4db;
+    --brand: #286044;
+    --brand-dark: #1d4935;
+    --accent: #bd704b;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--page); color: var(--ink); }
+::selection { background: #dcebe1; color: var(--brand-dark); }
+:focus-visible { outline: 3px solid #bd704b; outline-offset: 3px; }
+
+main h1 {
+    color: var(--ink);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+main p, main li { text-wrap: pretty; }
+
+button, [role="button"] { cursor: pointer; }
+button:disabled, [role="button"][aria-disabled="true"] { cursor: not-allowed; }
+
+button[type="submit"], a[class*="bg-blue-600"], a[class*="bg-green-600"] {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea { color: var(--ink); }
+
+input::placeholder, textarea::placeholder { color: #667168; opacity: 1; }
+
+table { color: var(--ink); }
+th { color: #526359; }
+
+@media (max-width: 639px) {
+    main { padding-top: 1.25rem !important; padding-bottom: 2rem !important; }
+    main h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+    main > *, main section > * { min-width: 0; max-width: 100%; }
+    main h1, main h2, main h3 { overflow-wrap: anywhere; }
+    header nav > div:first-child { grid-template-columns: 2.75rem minmax(2.75rem, 1fr) auto; gap: .5rem; }
+    header nav > div:first-child > div:last-child { min-width: 0; gap: .375rem; }
+    #profileMenuRoot { display: none; }
+    #cartButton { min-width: 2.75rem; padding-inline: .625rem; }
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+    border-color: var(--line);
+    border-radius: .75rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--brand) !important;
+    --tw-ring-color: color-mix(in srgb, var(--brand) 22%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
